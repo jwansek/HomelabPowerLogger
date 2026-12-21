@@ -1,4 +1,4 @@
-FROM debian:12-slim
+FROM debian:bookworm-20261005-slim
 ENV TZ=Europe/London
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN apt-get update -y
