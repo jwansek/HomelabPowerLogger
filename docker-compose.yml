@@ -19,7 +19,7 @@ services:
             - 8086:8086
         volumes:
             - ./influxdb-config:/etc/influxdb2
-            - ./influxdb-data:/var/lib/influxdb2
+            - ./influxdb-data/influxdb-data:/var/lib/influxdb2
         env_file:
             - ./config.env
         depends_on:
