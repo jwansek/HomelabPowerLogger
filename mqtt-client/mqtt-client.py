@@ -54,7 +54,7 @@ class MQTTClient:
             labelnames = ["location"]
         )
 
-        self.zigbee_plugs = {"MikroTikZigbeePlug"}
+        self.zigbee_plugs = os.environ["ZIGBEE_PLUGS"].split(",")
         self.zigbee_to_tasmota_transformations = {
             "RMSVoltage": ("Voltage", int),
             "ActivePower": ("Power", int),
@@ -154,9 +154,11 @@ class MQTTClient:
         if zigbee_id == "0x0A05" and friendlyname == "TVButton2" and "Power" in fields.keys():
             if fields["Power"] == 2:
                 print("TV Zigbee button pressed, toggling TasmotaTV Tasmota Plug")
-                status_before = self.get_http_power_status("192.168.5.6", os.environ["MQTT_PASSWD"])
+                # status_before = self.get_http_power_status("192.168.5.6", os.environ["MQTT_PASSWD"])
                 self.toggle_plug("TasmotaTV")
-                threading.Thread(target = toggle_firestick, args = (status_before, )).start()
+                # t = threading.Thread(target = toggle_firestick, args = (status_before, ))
+                # t.start()
+                # time.sleep(1)
                 # toggle_firestick(status_before)
 
         if zigbee_id == "0x74B3" and friendlyname == "HarveyButton" and "Power" in fields.keys():
