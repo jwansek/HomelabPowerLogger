@@ -68,7 +68,7 @@ services:
             - prometheus
         restart: unless-stopped
         volumes:
-            - grafana:/var/lib/grafana
+            - /home/eden/olddisk/var/lib/docker/volumes/poweredagay_grafana/_data:/var/lib/grafana
 
     prometheus:
         image: prom/prometheus
@@ -89,4 +89,4 @@ services:
 volumes:
     mosquitto-data:
     mosquitto-logs:
-    grafana:
+    grafana-data:

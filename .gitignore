@@ -6,6 +6,7 @@ db.env
 config.env
 influxdb-config/
 influxdb-data/
+grafana-data/
 node-red-data/
 prometheus/web.yml
 prometheus/web.yml
