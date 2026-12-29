@@ -161,7 +161,7 @@ class MQTTClient:
                 # time.sleep(1)
                 # toggle_firestick(status_before)
 
-        if zigbee_id == "0x74B3" and friendlyname == "HarveyButton" and "Power" in fields.keys():
+        if zigbee_id == "0xB049" and friendlyname == "HarveyButton2" and "Power" in fields.keys():
             if fields["Power"] == 2:
                 print("Harvey's button pressed, toggling TasmotaHarveyPC Plug")
                 self.toggle_plug("TasmotaHarveyPC")
