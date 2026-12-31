@@ -76,7 +76,7 @@ async def main():
             )
             mqttc.publish(
                 "tele/PDUTelnet/%s.%s/SENSOR" % (pdu_name, port_info["name"]), 
-                json.dumps(fields, cls = NumpyEncoder)
+                json.dumps({**fields, **tags}, cls = NumpyEncoder)
             )
 
             for field in fields.keys():
