@@ -52,9 +52,9 @@ if __name__ == "__main__":
     if os.path.exists(env_path):
         import dotenv
         dotenv.load_dotenv(dotenv_path = env_path)
-        INFLUXDB_HOST = "dns.athome"
-        MQTT_HOST = "dns.athome"
-        PUSHGATEWAY_HOST = "dns.athome"
+        INFLUXDB_HOST = "git.athome"
+        MQTT_HOST = "git.athome"
+        PUSHGATEWAY_HOST = "git.athome"
     else:
         MQTT_HOST = "mqtt"
         INFLUXDB_HOST = "influxdb"

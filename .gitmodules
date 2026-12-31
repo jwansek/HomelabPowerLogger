@@ -4,3 +4,6 @@
 [submodule "mqtt-client/omada-api"]
 	path = mqtt-client/omada-api
 	url = git@github.com:jwansek/omada-api
+[submodule "pdu-telnet/PowerPakPythonAPI"]
+	path = pdu-telnet/PowerPakPythonAPI
+	url = git@github.com:jwansek/PowerPakPythonAPI.git

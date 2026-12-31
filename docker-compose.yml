@@ -57,6 +57,20 @@ services:
             - ./switch-snmp/mikrotik-switches.conf:/app/mikrotik-switches.conf
             - ./switch-snmp/mikrotik.pem:/app/mikrotik.pem
 
+    telnet_client:
+        image: reg.reaweb.uk/telnet-client
+        build:
+            context: ./pdu-telnet
+            dockerfile: Dockerfile
+        env_file:
+            - ./config.env
+        depends_on:
+            - influxdb
+            - pushgateway
+        restart: unless-stopped
+        volumes:
+            - ./pdu-telnet/pdus.conf:/app/pdus.conf
+
     grafana:
         image: grafana/grafana:8.5.27
         ports:
